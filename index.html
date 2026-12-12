@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motion Gallery · 网页动效图鉴</title>
+<meta name="description" content="探索全球网页动效案例，从 3D 互动、滚动叙事到界面微交互，查看体验方法、设计拆解与相关 GitHub 项目。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./cases.js"></script>
+<script defer src="./projects.js"></script>
+<script defer src="./resources.js"></script>
+<script defer src="./sculpture.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<a href="#gallery" class="skip">跳到内容</a>
+<header>
+  <div class="frame top">
+    <a class="brand" href="#cases"><img src="./mark.svg" width="35" height="34" alt="">Motion Gallery</a>
+    <nav aria-label="主导航">
+      <a href="#cases">网站案例</a>
+      <a href="#projects">GitHub 项目</a>
+      <a href="#resources">灵感资源</a>
+    </nav>
+    <div class="tools">
+      <button class="icon" data-icon="search" id="searchButton" title="全站搜索 (⌘ K)" aria-label="全站搜索"></button>
+      <i></i><a href="#saved" aria-label="我的收藏" id="savedLink"><span data-icon="bookmark"></span><span>我的收藏</span><b></b></a>
+    </div>
+  </div>
+</header>
+<main>
+<section id="hero">
+  <div class="frame stage">
+    <div class="intro">
+      <h1>网页动效图鉴</h1>
+      <p>探索全球创意网站，拆解交互动效与背后的代码。</p>
+      <div class="actions"><a class="primary" href="#gallery">探索案例 <span data-icon="down"></span></a><button id="surprise" class="link">随机看看 <span data-icon="shuffle"></span></button></div>
+    </div>
+    <div id="art" role="region" aria-label="三维动效展示">
+      <div class="ground"></div>
+      <img id="poster" alt="" src="./assets/hero0.webp">
+      <canvas id="object" role="img" aria-label="一条蓝紫色的立体光带弯成无限环，移动指针可改变角度"></canvas>
+      <div class="player">
+        <div class="modes" role="group" aria-label="选择动效">
+          <button aria-label="流光环" aria-pressed="true"></button>
+          <button aria-label="琥珀结" aria-pressed="false"></button>
+          <button aria-label="紫罗兰" aria-pressed="false"></button>
+        </div>
+        <button id="play" aria-label="暂停动效" data-icon="pause"></button>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="frame" id="gallery" tabindex="-1">
+  <div id="lead" hidden><h1></h1><p></p></div>
+  <div class="toolbar">
+    <div id="filters" role="group" aria-label="筛选"></div>
+    <div id="layout"><span id="count" role="status"></span><div role="group" aria-label="显示方式">
+      <button data-icon="grid" aria-label="网格视图" title="网格视图" aria-pressed="true"></button>
+      <button data-icon="list" aria-label="列表视图" title="列表视图" aria-pressed="false"></button>
+    </div></div>
+  </div>
+  <div id="cards"></div>
+  <div id="notice"></div>
+  <noscript>请启用 JavaScript 查看案例、项目与筛选功能。<a href="https://github.com/wulinjun007/web-motion-inspiration/tree/gh-pages">查看项目资料</a></noscript>
+</div>
+</main>
+<footer><div class="frame"><span>Motion Gallery</span><div><a href="https://github.com/wulinjun007/web-motion-inspiration/tree/gh-pages" target="_blank" rel="noopener noreferrer">本站源码 <span data-icon="arrow"></span></a><button id="about">关于与来源</button><button id="up">回到顶部 <span data-icon="up"></span></button></div></div></footer>
+<dialog id="detail" aria-labelledby="detail-title"></dialog>
+<dialog id="search" aria-label="搜索全站">
+  <div class="query"><span data-icon="search"></span><input id="query" type="search" autocomplete="off" placeholder="搜索网站、动效、GitHub 项目…" aria-label="搜索关键词"><button id="cancel">取消</button></div>
+  <div id="results"></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
