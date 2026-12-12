@@ -286,3 +286,16 @@ dialog::backdrop{background:#14152559;backdrop-filter:blur(7px);-webkit-backdrop
 #filters{scroll-behavior:auto}
 #lead p{text-wrap:pretty}
 @media(max-width:720px){#savedLink{min-width:38px}.tools{gap:7px}.sheet .body{padding-top:32px}}
+.lab{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.lab summary{cursor:pointer;font-size:16px;font-weight:600;display:flex;justify-content:space-between;align-items:center;list-style:none}
+.lab summary::-webkit-details-marker{display:none}
+.lab summary span:before{content:"+";display:grid;place-items:center;background:#ededf2;font-size:20px;line-height:1;font-weight:400;border-radius:50%;width:28px;height:28px}
+.lab[open] summary span:before{content:"−"}
+.lab p{margin:10px 0 15px;font-size:14px;color:var(--muted)}
+.lab svg{display:block;width:100%;height:auto;stroke:none;fill:initial;background:#171e3a;border-radius:15px;overflow:hidden}
+.lab label{display:flex;gap:10px;align-items:center;margin:8px 0}
+.lab input{accent-color:var(--blue);width:100%;min-width:0;cursor:ew-resize;min-height:36px}
+.lab output{min-width:44px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
+.lab a{color:var(--blue);font-size:14px}
+
+.lab summary{user-select:none;-webkit-tap-highlight-color:transparent}

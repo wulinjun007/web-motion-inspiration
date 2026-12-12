@@ -134,6 +134,7 @@ function display(c,fromHash=false){
     (c.extra?'<a class="link more" href="'+c.extra+'"'+ext+'>'+esc(c.extraLabel||'补充参考')+icon('arrow')+'</a>':'')+
     (related.length?'<h3>关联案例</h3>'+related.map(v=>'<button class="related link" data-open="'+v.id+'">'+esc(v.name)+icon('right')+'</button>').join(''):'')+
     '</div></div>'
+  if(c.kind==='cases'&&typeof motionStudy==='function')motionStudy(detail.querySelector('.body'),c.tag)
   if(!detail.open)detail.showModal()
   detail.scrollTop=0
   $('#detail .close').focus({preventScroll:true})
@@ -204,6 +205,7 @@ $('#cancel').onclick=()=>search.close()
 query.oninput=results
 document.addEventListener('keydown',e=>{
   if(e.isComposing)return
+  if(search.open&&e.key==='Escape'){e.preventDefault();search.close();return}
   if(((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')||(e.key==='/'&&!search.open&&!detail.open)){e.preventDefault();startSearch()}
   else if(search.open){
     const choices=[query,...$$('.result')],i=choices.indexOf(document.activeElement)
